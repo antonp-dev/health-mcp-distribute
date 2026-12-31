@@ -17,7 +17,7 @@ Site: https://antonp-dev.github.io/health-mcp-distribute/
 ## MCP servers
 
 Both use streamable HTTP and OAuth with automatic client registration (DCR). No client ID,
-client secret or API key is needed.
+client secret or API key is needed. PKCE (S256) is required.
 
 - Nutrition: https://nutrition.mcp.antonphomelab.uk/mcp
   Meals, water, weight, goals, trends, food and barcode lookup.
@@ -47,6 +47,21 @@ Then run /mcp in Claude Code to sign in.
 
 If you can create a custom connector, create one per server with the URLs above and OAuth
 sign-in. If you cannot, tell the user so.
+
+If the connect form asks the user for a client ID, register a public client yourself, one
+per server, and give the user only the `client_id`. The secret field stays empty.
+
+- Nutrition: POST https://nutrition.mcp.antonphomelab.uk/register
+- Garmin: POST https://garmin-gw.mcp.antonphomelab.uk/garmin/oauth/register
+
+Send this as JSON, with your app's own OAuth callback URL:
+
+    {"client_name": "<app name>", "redirect_uris": ["<your app's callback URL>"],
+     "grant_types": ["authorization_code"], "response_types": ["code"],
+     "token_endpoint_auth_method": "none"}
+
+The answer must not contain a `client_secret`. If it does, you left out
+`"token_endpoint_auth_method": "none"`: register again, and never show a secret in the chat.
 
 ## Skills
 
