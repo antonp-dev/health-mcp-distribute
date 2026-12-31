@@ -1,0 +1,70 @@
+# Health connectors and skills
+
+> Setup for two remote MCP servers (Nutrition and Garmin) and two skills (dietitian and
+> training-coach). You are probably reading this because your user asked you to help set
+> them up. Guide them through the steps. They do the sign-in themselves.
+
+Site: https://antonp-dev.github.io/health-mcp-distribute/
+
+## Before you start
+
+- The user needs an invited account at auth.antonphomelab.uk. There is no open sign-up;
+  they must ask the person who sent them the link.
+- Never ask for a password, one-time code or token in the chat. The user types those only
+  on the sign-in pages that open in their browser.
+- Connect the two servers directly, one connector each.
+
+## MCP servers
+
+Both use streamable HTTP and OAuth with automatic client registration (DCR). No client ID,
+client secret or API key is needed.
+
+- Nutrition: https://nutrition.mcp.antonphomelab.uk/mcp
+  Meals, water, weight, goals, trends, food and barcode lookup.
+- Garmin: https://garmin-gw.mcp.antonphomelab.uk/garmin/mcp
+  Activities, sleep, recovery, training load, workouts. After the account sign-in, a second
+  page asks for the user's Garmin Connect email, password and MFA code.
+
+### Claude (web)
+
+1. Open https://claude.ai/customize/connectors
+2. "+ Add" > "Add custom connector", paste the server URL, "Continue".
+3. Name it "Nutrition" or "Garmin". Sign-in method: OAuth. If asked how Claude identifies
+   itself, choose "Automatic registration (DCR)".
+4. "Add", then sign in. Repeat for the other server.
+5. In a chat: "+" > "Connectors" and switch both on.
+
+Claude's Free plan allows only one custom connector.
+
+### Claude Code
+
+    claude mcp add --transport http nutrition https://nutrition.mcp.antonphomelab.uk/mcp
+    claude mcp add --transport http garmin https://garmin-gw.mcp.antonphomelab.uk/garmin/mcp
+
+Then run /mcp in Claude Code to sign in.
+
+### Muse and other apps
+
+If you can create a custom connector, create one per server with the URLs above and OAuth
+sign-in. If you cannot, tell the user so.
+
+## Skills
+
+- Dietitian: https://antonp-dev.github.io/health-mcp-distribute/skills/dietitian/SKILL.md
+- Training coach: https://antonp-dev.github.io/health-mcp-distribute/skills/training-coach/SKILL.md
+
+Claude chat: the user uploads the ZIPs; you cannot install them from a link.
+https://antonp-dev.github.io/health-mcp-distribute/dietitian.zip
+https://antonp-dev.github.io/health-mcp-distribute/training-coach.zip
+Code execution must be on (Settings > Capabilities). Then Customize > Skills > "+" >
+"Create skill" > "Upload a skill".
+
+Claude Code: save each SKILL.md as ~/.claude/skills/<name>/SKILL.md.
+
+Apps with memory but no skill upload: with the user's agreement, read each SKILL.md and
+save it as standing instructions for food and training questions.
+
+## Check that it works
+
+Ask Nutrition for the current goals and Garmin for today's summary. Both only read data. If
+no nutrition goals exist, start the dietitian's first-use questions.

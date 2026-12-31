@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your health assistant</title>
+<meta name="description" content="Connect Claude or Muse to your meals and Garmin data, and add the dietitian and training coach skills.">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+<style>
+:root { color-scheme: light dark; --line: light-dark(#d5dcd8, #37423d); --soft: light-dark(#f1f5f2, #1d2622); --accent: light-dark(#17694a, #74d3a8); --on: light-dark(#fff, #10211a); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 44rem; padding: 2.5rem 1.25rem 4rem; font: 1.0625rem/1.6 system-ui, sans-serif; background: light-dark(#fff, #141a17); color: light-dark(#1b2420, #e5ece8); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { margin: 2.75rem 0 .5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 1.4rem; }
+h3 { margin: 1.5rem 0 .25rem; font-size: 1.1rem; }
+a { color: var(--accent); }
+li { margin: .35rem 0; }
+code, pre { font: .9em/1.5 ui-monospace, monospace; background: var(--soft); border-radius: 6px; }
+code { padding: .15em .35em; overflow-wrap: anywhere; }
+pre { padding: .85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.note { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: .75rem 1rem; }
+.button { display: inline-block; margin: .25rem .5rem .25rem 0; padding: .6rem 1rem; border-radius: 8px; background: var(--accent); color: var(--on); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Set up your health assistant</h1>
+<p>Connect Claude or Muse to your meals and Garmin data, then add two skills: a <strong>dietitian</strong> and a <strong>training coach</strong>. You do this once, and it works in every chat.</p>
+
+<p class="note"><strong>You need an invited account.</strong> There is no open sign-up. If you don't have one, ask the person who sent you this link.</p>
+
+<h2>The two addresses</h2>
+<h3>Nutrition</h3>
+<p>Meals, water, weight and goals.</p>
+<pre>https://nutrition.mcp.antonphomelab.uk/mcp</pre>
+<h3>Garmin</h3>
+<p>Workouts, sleep, recovery and training load.</p>
+<pre>https://garmin-gw.mcp.antonphomelab.uk/garmin/mcp</pre>
+
+<h2>Claude</h2>
+<h3>1. Connect your data</h3>
+<ol>
+<li>Open <a href="https://claude.ai/customize/connectors">Claude's connectors page</a> in a browser.</li>
+<li>Press <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Paste the Nutrition address and press <strong>Continue</strong>.</li>
+<li>Name it “Nutrition” and choose <strong>OAuth</strong> as the sign-in method. If Claude asks how it identifies itself, choose <strong>Automatic registration (DCR)</strong>. You don't need a client ID or secret.</li>
+<li>Press <strong>Add</strong> and sign in with your invited account.</li>
+<li>Do the same with the Garmin address and name it “Garmin”. After your account, a second page asks for your Garmin Connect login.</li>
+</ol>
+<p>Claude's Free plan allows only one custom connector, so you need a paid plan to use both.</p>
+
+<h3>2. Add the skills</h3>
+<p>
+<a class="button" href="dietitian.zip" download>Download dietitian.zip</a>
+<a class="button" href="training-coach.zip" download>Download training-coach.zip</a>
+</p>
+<ol>
+<li>In <strong>Settings &gt; Capabilities</strong>, turn on code execution and file creation.</li>
+<li>Go to <strong>Customize &gt; Skills</strong>, press <strong>+</strong>, then <strong>Create skill &gt; Upload a skill</strong>. If you don't see Customize, use <strong>Plugins &gt; Add &gt; Upload plugin</strong>.</li>
+<li>Upload each ZIP as it is, without unpacking it.</li>
+</ol>
+
+<h3>3. Try it</h3>
+<p>Start a new chat, press <strong>+ &gt; Connectors</strong> and switch both on. Then ask:</p>
+<pre>What should I train today, and how much should I eat?</pre>
+
+<h2>Muse</h2>
+<p>Muse has no skill upload that we know of, so you ask it in a chat. We haven't tested this route yet.</p>
+<h3>1. Connect your data</h3>
+<pre>Create two custom connectors for remote MCP servers that use OAuth sign-in. Nutrition: https://nutrition.mcp.antonphomelab.uk/mcp and Garmin: https://garmin-gw.mcp.antonphomelab.uk/garmin/mcp</pre>
+<h3>2. Add the skills</h3>
+<pre>Read these two files and save them as skills. Use "dietitian" whenever I talk about food, calories or weight, and "training-coach" whenever I talk about training or recovery.
+https://antonp-dev.github.io/health-mcp-distribute/skills/dietitian/SKILL.md
+https://antonp-dev.github.io/health-mcp-distribute/skills/training-coach/SKILL.md</pre>
+<p>If Muse can't open the links, download the <a href="skills/dietitian/SKILL.md" download="dietitian.md">dietitian</a> and <a href="skills/training-coach/SKILL.md" download="training-coach.md">training coach</a> files and paste their text into the chat.</p>
+
+<h2>Your data</h2>
+<ul>
+<li>The skills contain no personal data. The assistant learns about you from your own accounts and by asking.</li>
+<li>Your meals and weight are stored on a private home server run by the person who invited you.</li>
+<li>You type your Garmin password on that server's sign-in page. It is used once to sign in and isn't saved; the server keeps an encrypted Garmin session instead. Only continue if you trust the person who runs it.</li>
+<li>Claude or Muse sees the data it reads while answering you.</li>
+<li>Never type a password into a chat, even if an assistant asks.</li>
+</ul>
+<p>The advice is informational and doesn't replace a doctor.</p>
+
+<h2>For AI agents</h2>
+<p>Read <a href="llms.txt">llms.txt</a>. It has the same steps in plain text.</p>
+</main>
+</body>
+</html>
