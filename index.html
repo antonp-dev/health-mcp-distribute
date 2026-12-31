@@ -27,9 +27,25 @@ pre { padding: .85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; user
 <h1>Set up your health assistant</h1>
 <p>Connect Claude or Muse to your meals and Garmin data, then add two skills: a <strong>dietitian</strong> and a <strong>training coach</strong>. You do this once, and it works in every chat.</p>
 
-<p class="note"><strong>You need an invited account.</strong> There is no open sign-up. If you don't have one, ask the person who sent you this link.</p>
+<h2>First, create your account</h2>
+<p>Do this before you connect anything. If you already have an account, skip to <a href="#addresses">the two addresses</a>.</p>
+<p class="note"><strong>You need a registration token.</strong> It is a code that lets you sign up. Ask the person who sent you this link for one.</p>
+<ol>
+<li>Open the <a href="https://auth.antonphomelab.uk/register">sign-up page</a>.</li>
+<li>Choose a username, enter your email address and set a new password. Don't reuse your Garmin password.</li>
+<li>On the <strong>Registration token</strong> page, paste your token and press <strong>Continue</strong>.</li>
+<li>If the page asks for a 6-digit code, copy it from the email you just received.</li>
+<li>Choose a display name. Your account is ready.</li>
+</ol>
+<p>Finish within an hour and in the same browser, or you'll have to start again.</p>
+<h3>What you'll sign in with</h3>
+<ul>
+<li><strong>Nutrition:</strong> this new account.</li>
+<li><strong>Garmin:</strong> this new account first, then your own Garmin Connect email and password on the next page.</li>
+</ul>
+<p>Enter these passwords only on pages at <code>auth.antonphomelab.uk</code> and <code>garmin-gw.mcp.antonphomelab.uk</code>.</p>
 
-<h2>The two addresses</h2>
+<h2 id="addresses">The two addresses</h2>
 <h3>Nutrition</h3>
 <p>Meals, water, weight and goals.</p>
 <pre>https://nutrition.mcp.antonphomelab.uk/mcp</pre>
@@ -44,7 +60,7 @@ pre { padding: .85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; user
 <li>Press <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
 <li>Paste the Nutrition address and press <strong>Continue</strong>.</li>
 <li>Name it “Nutrition” and choose <strong>OAuth</strong> as the sign-in method. If Claude asks how it identifies itself, choose <strong>Automatic registration (DCR)</strong>. You don't need a client ID or secret.</li>
-<li>Press <strong>Add</strong> and sign in with your invited account.</li>
+<li>Press <strong>Add</strong> and sign in with the account you created above.</li>
 <li>Do the same with the Garmin address and name it “Garmin”. After your account, a second page asks for your Garmin Connect login.</li>
 </ol>
 <p>Claude's Free plan allows only one custom connector, so you need a paid plan to use both.</p>
@@ -65,7 +81,7 @@ pre { padding: .85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; user
 <pre>What should I train today, and how much should I eat?</pre>
 
 <h2>Muse</h2>
-<p>In Muse you set everything up by chatting: paste the two messages below.</p>
+<p>Once you have your account, you set everything up by chatting: paste the two messages below.</p>
 <h3>1. Connect your data</h3>
 <pre>Create two custom connectors for remote MCP servers that use OAuth sign-in. Nutrition: https://nutrition.mcp.antonphomelab.uk/mcp and Garmin: https://garmin-gw.mcp.antonphomelab.uk/garmin/mcp</pre>
 <p>Muse's connect form may ask for a client ID. You don't need to find one: Muse registers it and gives it to you in a box to copy. Paste it into the form and <strong>leave the secret field empty</strong>. If Muse doesn't offer one, ask it to read the <a href="llms.txt">agent instructions</a>.</p>
@@ -85,7 +101,7 @@ https://antonp-dev.github.io/health-mcp-distribute/skills/training-coach/SKILL.m
 <li>Your meals and weight are stored on a private home server run by the person who invited you.</li>
 <li>You type your Garmin password on that server's sign-in page. It is used once to sign in and isn't saved; the server keeps an encrypted Garmin session instead. Only continue if you trust the person who runs it.</li>
 <li>Claude or Muse sees the data it reads while answering you.</li>
-<li>Never type a password into a chat, even if an assistant asks.</li>
+<li>Never type a password or your registration token into a chat, even if an assistant asks.</li>
 </ul>
 <p>The advice is informational and doesn't replace a doctor.</p>
 

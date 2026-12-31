@@ -8,11 +8,29 @@ Site: https://antonp-dev.github.io/health-mcp-distribute/
 
 ## Before you start
 
-- The user needs an invited account at auth.antonphomelab.uk. There is no open sign-up;
-  they must ask the person who sent them the link.
-- Never ask for a password, one-time code or token in the chat. The user types those only
-  on the sign-in pages that open in their browser.
+- The user needs an account at auth.antonphomelab.uk before you connect anything. Ask if
+  they have one. If not, take them through "Create the account" first.
+- Never ask for a password, one-time code or registration token in the chat. The user types
+  those only on the sign-up and sign-in pages in their browser.
 - Connect the two servers directly, one connector each.
+
+## Create the account
+
+The user does this in their own browser; you cannot do it for them.
+
+1. Get a registration token from the person who sent them the link. Sign-up does not work
+   without one.
+2. Open https://auth.antonphomelab.uk/register
+3. Choose a username, enter an email address and set a new password.
+4. Paste the token on the "Registration token" page.
+5. If asked, enter the 6-digit code sent by email.
+6. Choose a display name.
+
+They must finish within an hour and in the same browser, or start again. If the token is
+refused, it may be used up or expired: they need a new one from the same person.
+
+Nutrition uses only this account. Garmin asks for this account first, then for the user's own
+Garmin Connect login. They are separate accounts.
 
 ## MCP servers
 
