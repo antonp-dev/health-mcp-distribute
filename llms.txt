@@ -48,8 +48,10 @@ Then run /mcp in Claude Code to sign in.
 If you can create a custom connector, create one per server with the URLs above and OAuth
 sign-in. If you cannot, tell the user so.
 
-If the connect form asks the user for a client ID, register a public client yourself, one
-per server, and give the user only the `client_id`. The secret field stays empty.
+Muse's connect form asks the user for a client ID. Register a public client yourself, one
+per server. Never ask the user to create an app or to find an ID or a key. Give them the
+`client_id` alone in a code block, so they can copy it in one tap, and say that the secret
+field stays empty.
 
 - Nutrition: POST https://nutrition.mcp.antonphomelab.uk/register
 - Garmin: POST https://garmin-gw.mcp.antonphomelab.uk/garmin/oauth/register
@@ -81,5 +83,9 @@ save it as standing instructions for food and training questions.
 
 ## Check that it works
 
-Ask Nutrition for the current goals and Garmin for today's summary. Both only read data. If
-no nutrition goals exist, start the dietitian's first-use questions.
+Do not say "connected" until a real call has worked on each server: a saved sign-in proves
+nothing. Ask Nutrition for the current goals and Garmin for today's summary. Both only read
+data. If no nutrition goals exist, start the dietitian's first-use questions.
+
+Sign-ins expire, and nothing may warn you (Garmin: about 90 days, no refresh). If calls start
+failing with 401, ask the user to reconnect that server.

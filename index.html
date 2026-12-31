@@ -65,15 +65,19 @@ pre { padding: .85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; user
 <pre>What should I train today, and how much should I eat?</pre>
 
 <h2>Muse</h2>
-<p>Muse has no skill upload that we know of, so you ask it in a chat. We haven't tested this route yet.</p>
+<p>In Muse you set everything up by chatting: paste the two messages below.</p>
 <h3>1. Connect your data</h3>
 <pre>Create two custom connectors for remote MCP servers that use OAuth sign-in. Nutrition: https://nutrition.mcp.antonphomelab.uk/mcp and Garmin: https://garmin-gw.mcp.antonphomelab.uk/garmin/mcp</pre>
-<p>If the connect form asks for a client ID, ask Muse to register one for you and paste in the ID it gives you. Leave the client secret empty.</p>
+<p>Muse's connect form may ask for a client ID. You don't need to find one: Muse registers it and gives it to you in a box to copy. Paste it into the form and <strong>leave the secret field empty</strong>. If Muse doesn't offer one, ask it to read the <a href="llms.txt">agent instructions</a>.</p>
+<p>After you sign in, ask Muse to read something real, such as last night's sleep, to check that each connection works.</p>
 <h3>2. Add the skills</h3>
 <pre>Read these two files and save them as skills. Use "dietitian" whenever I talk about food, calories or weight, and "training-coach" whenever I talk about training or recovery.
 https://antonp-dev.github.io/health-mcp-distribute/skills/dietitian/SKILL.md
 https://antonp-dev.github.io/health-mcp-distribute/skills/training-coach/SKILL.md</pre>
 <p>If Muse can't open the links, download the <a href="skills/dietitian/SKILL.md" download="dietitian.md">dietitian</a> and <a href="skills/training-coach/SKILL.md" download="training-coach.md">training coach</a> files and paste their text into the chat.</p>
+
+<h2>If it stops working later</h2>
+<p>Sign-ins expire, and the app may not tell you. Garmin's lasts about 90 days. If the assistant suddenly can't read your data, reconnect that connector and sign in again.</p>
 
 <h2>Your data</h2>
 <ul>
